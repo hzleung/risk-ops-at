@@ -1,0 +1,46 @@
+pipeline {
+    agent {
+        docker {
+            image 'mcr.microsoft.com/playwright/java:v1.65.2-noble'
+            args '--ipc=host --init'
+        }
+    }
+
+    options {
+        timestamps()
+        timeout(time: 30, unit: 'MINUTES')
+        disableConcurrentBuilds()
+    }
+
+    parameters {
+        choice(name: 'TEST_ENV', choices: ['dev', 'sit', 'uat'], description: 'Test environment')
+        string(name: 'TAGS', defaultValue: '@smoke and not @wip and not @quarantine', description: 'Cucumber tag expression')
+    }
+
+    environment {
+        PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD = '1'
+    }
+
+    stages {
+        stage('Verify toolchain') {
+            steps {
+                sh 'java -version'
+                sh './mvnw -version'
+            }
+        }
+
+        stage('Run AT') {
+            steps {
+                sh "./mvnw -B -ntp -pl test-suites -am clean verify -Dtest.env=${params.TEST_ENV} -Dcucumber.filter.tags='${params.TAGS}'"
+            }
+        }
+    }
+
+    post {
+        always {
+            sh './mvnw -B -ntp -pl test-suites allure:report || true'
+            junit testResults: 'test-suites/target/failsafe-reports/*.xml', allowEmptyResults: true
+            archiveArtifacts artifacts: 'test-suites/target/site/allure-maven-plugin/**,test-suites/target/cucumber.json', allowEmptyArchive: true, fingerprint: true
+        }
+    }
+}
