@@ -43,7 +43,7 @@ public final class DbClient implements AutoCloseable {
     }
   }
 
-  /** 多条写操作一个事务：状态流转和审计落库必须同成同败。 */
+  /** Multiple writes in one transaction: status change and audit row must succeed or fail together. */
   public void updateInTransaction(String[] sqls, Object[][] paramsList) {
     try (Connection conn = dataSource.getConnection()) {
       conn.setAutoCommit(false);
@@ -92,7 +92,7 @@ public final class DbClient implements AutoCloseable {
         .orElseThrow(() -> new IllegalStateException("DB query returned no rows: " + sql));
   }
 
-  /** 只用于 demo 建表等 DDL；业务查询一律走参数绑定，防 SQL 注入。 */
+  /** DDL only (demo schema setup); business queries always use bound parameters to prevent SQL injection. */
   public void execute(String sql) {
     try (Connection conn = dataSource.getConnection();
         Statement st = conn.createStatement()) {

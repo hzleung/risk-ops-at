@@ -4,6 +4,9 @@ import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.options.AriaRole;
 
+// Note: locator texts in page objects intentionally match the system
+// under test, whose UI is in Chinese. Do not translate them unless the
+// Risk Ops UI itself is translated.
 public abstract class BasePage {
 
   protected final Page page;

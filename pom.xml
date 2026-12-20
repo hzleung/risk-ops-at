@@ -139,7 +139,7 @@
                     <artifactId>maven-failsafe-plugin</artifactId>
                     <version>3.5.2</version>
                     <configuration>
-                        <!-- 并行只有一个主人：Cucumber 场景级并行，Failsafe 不叠 fork -->
+                        <!-- Single parallelism owner: Cucumber scenario-level; Failsafe does not fork further -->
                         <forkCount>1</forkCount>
                         <reuseForks>true</reuseForks>
                     </configuration>

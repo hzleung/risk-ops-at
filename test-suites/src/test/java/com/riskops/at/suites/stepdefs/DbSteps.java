@@ -19,23 +19,23 @@ public class DbSteps {
     return DemoDatabase.cases();
   }
 
-  @Given("数据库中有一件唯一的高风险待复核案件")
+  @Given("a unique high-risk case pending review exists in the database")
   public void createDemoCase() {
     caseKey = UniqueKey.next("DB-CASE");
-    cases().createDemoCase(caseKey, "高风险案件-" + caseKey, "high");
+    cases().createDemoCase(caseKey, "High-risk case-" + caseKey, "high");
   }
 
-  @When("该案件在数据库中流转到复核中")
+  @When("the case transitions to reviewing in the database")
   public void transitionDemoCase() {
     cases().transitionDemoCase(caseKey, "reviewing", "START_REVIEW", "reviewer");
   }
 
-  @Then("数据库应保存复核中状态")
+  @Then("the database should store the reviewing status")
   public void assertStatusSaved() {
     assertThat(cases().findStatus(caseKey)).contains("reviewing");
   }
 
-  @And("审计表应记录一次开始复核")
+  @And("the audit table should record one start-review event")
   public void assertAuditRecorded() {
     assertThat(cases().countAudit(caseKey, "START_REVIEW")).isEqualTo(1L);
   }

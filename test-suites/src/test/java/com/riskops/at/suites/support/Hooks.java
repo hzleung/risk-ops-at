@@ -40,7 +40,7 @@ public class Hooks {
 
       world.page = world.browserContext.newPage();
     } catch (IOException e) {
-      throw new UncheckedIOException("无法创建视频临时目录", e);
+      throw new UncheckedIOException("Failed to create video temp directory", e);
     }
   }
 
@@ -52,7 +52,7 @@ public class Hooks {
 
     try {
       if (world.page != null && scenario.isFailed()) {
-        Attachments.bytes("失败截图", "image/png", world.page.screenshot(), ".png");
+        Attachments.bytes("Failure screenshot", "image/png", world.page.screenshot(), ".png");
       }
 
       if (world.browserContext != null) {
@@ -63,7 +63,7 @@ public class Hooks {
               new Tracing.StopOptions().setPath(traceFile));
 
           Attachments.bytes(
-              "失败 Trace",
+              "Failure trace",
               "application/zip",
               Files.readAllBytes(traceFile),
               ".zip");
@@ -71,7 +71,7 @@ public class Hooks {
           world.browserContext.tracing().stop();
         }
 
-        // 必须先关闭 Context，Playwright 才会完成视频文件写入。
+        // Close the context first so Playwright finalizes the video file.
         world.browserContext.close();
         world.browserContext = null;
       }
@@ -81,14 +81,14 @@ public class Hooks {
 
         if (scenario.isFailed()) {
           Attachments.bytes(
-              "失败视频",
+              "Failure video",
               "video/webm",
               Files.readAllBytes(videoFile),
               ".webm");
         }
       }
     } catch (IOException e) {
-      throw new UncheckedIOException("无法保存失败现场附件", e);
+      throw new UncheckedIOException("Failed to save failure attachments", e);
     } finally {
       if (world.browserContext != null) {
         world.browserContext.close();
@@ -111,7 +111,7 @@ public class Hooks {
     try {
       Files.deleteIfExists(path);
     } catch (IOException ignored) {
-      // 附件已上传至 Allure；临时文件删除失败不影响用例结果。
+      // Attachment already uploaded to Allure; temp cleanup failure must not fail the test.
     }
   }
 
@@ -124,7 +124,7 @@ public class Hooks {
       paths.sorted(Comparator.reverseOrder())
           .forEach(Hooks::deleteIfExists);
     } catch (IOException ignored) {
-      // 临时文件清理失败不影响测试结果。
+      // Temp cleanup failure must not fail the test.
     }
   }
 }

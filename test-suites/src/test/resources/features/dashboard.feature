@@ -1,7 +1,7 @@
 @ui @regression
-Feature: 工作台
+Feature: Dashboard
 
   @smoke
-  Scenario: 工作台显示待处理汇总
-    When 打开工作台
-    Then 应看到待处理汇总
+  Scenario: Dashboard shows the pending summary
+    When opening the dashboard
+    Then the pending summary should be visible

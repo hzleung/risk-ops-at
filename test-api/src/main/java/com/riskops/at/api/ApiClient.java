@@ -8,7 +8,7 @@ import io.restassured.filter.log.LogDetail;
 import io.restassured.http.ContentType;
 import io.restassured.specification.RequestSpecification;
 
-// 统一 baseUri 和 x-user-role 头
+// Shared baseUri and x-user-role header
 public abstract class ApiClient {
   protected final String role;
 

@@ -1,32 +1,32 @@
 @api @regression
-Feature: 案件接口与跨层流转
+Feature: Case API and cross-layer flow
 
   @smoke
-  Scenario: 审核员创建高风险案件后状态为待复核
-    Given 审核员通过接口准备一笔待复核的高风险案件
-    Then 接口查询案件状态应为 "pending"
+  Scenario: Reviewer creates a high-risk case and status is pending review
+    Given a reviewer prepares a high-risk case pending review via API
+    Then the case status via API should be "pending"
 
-  Scenario: 分析员没有写权限
-    When 分析员尝试通过接口创建案件
-    Then 接口应返回状态码 403
+  Scenario: Analyst has no write permission
+    When an analyst tries to create a case via API
+    Then the API should return status code 403
 
-  Scenario: 已关闭案件不能再流转
-    When 对已关闭案件发起状态流转
-    Then 接口应返回状态码 409
+  Scenario: Closed case cannot transition further
+    When transitioning a closed case
+    Then the API should return status code 409
 
   @smoke @ui @e2e
-  Scenario: 界面上开始复核后接口状态同步流转
-    Given 审核员通过接口准备一笔待复核的高风险案件
-    When 审核员在案件详情页点击开始复核
-    Then 接口查询案件状态应为 "reviewing"
+  Scenario: Starting review in the UI syncs the status via API
+    Given a reviewer prepares a high-risk case pending review via API
+    When the reviewer clicks Start Review on the case detail page
+    Then the case status via API should be "reviewing"
 
   @isolated
-  Scenario: 回种子状态时独占运行
-    When 重置案件数据到种子状态
-    Then 种子案件总数应为 8
+  Scenario: Resetting to seed data runs exclusively
+    When resetting the case data to the seed state
+    Then the seed case total should be 8
 
   @contract
-  Scenario: 审核员流转案件时接口响应符合契约
-    Given 审核员通过接口准备一笔待复核的高风险案件
-    When 审核员通过接口将当前案件流转到 "reviewing"
-    Then 最近一次接口响应符合案件状态契约
+  Scenario: Case transition response matches the contract
+    Given a reviewer prepares a high-risk case pending review via API
+    When the reviewer transitions the current case to "reviewing" via API
+    Then the latest API response matches the case status contract

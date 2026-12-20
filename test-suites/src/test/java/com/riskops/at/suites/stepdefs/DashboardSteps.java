@@ -15,12 +15,12 @@ public class DashboardSteps {
     this.world = world;
   }
 
-  @When("打开工作台")
+  @When("opening the dashboard")
   public void openDashboard() {
     new DashboardPage(world.page).open();
   }
 
-  @Then("应看到待处理汇总")
+  @Then("the pending summary should be visible")
   public void assertSummaryVisible() {
     assertThat(new DashboardPage(world.page).summary()).isVisible();
   }

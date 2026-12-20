@@ -1,26 +1,26 @@
 # risk-ops-at
 
-Risk Ops Platform 的 E2E 自动化测试框架：Java 21 + JUnit 6 + Cucumber BDD + Playwright + REST Assured + Allure。
+E2E automation test framework for the Risk Ops Platform: Java 21 + JUnit 6 + Cucumber BDD + Playwright + REST Assured + Allure.
 
-## 本地运行
+## Run locally
 
-前置：Risk Ops 已启动（host 4200、cases-remote 4201、API 3333），JDK 21。
+Prerequisites: Risk Ops running (host 4200, cases-remote 4201, API 3333), JDK 21.
 
 ```powershell
-# 冒烟
+# Smoke
 .\mvnw.cmd -pl test-suites -am verify "-Dcucumber.filter.tags=@smoke and not @wip and not @quarantine"
 
-# 全量回归
+# Full regression
 .\mvnw.cmd -pl test-suites -am clean verify "-Dcucumber.filter.tags=@regression and not @wip and not @quarantine"
 
-# Allure 报告
+# Allure report
 .\mvnw.cmd -pl test-suites allure:report
 ```
 
-## 规则
+## Rules
 
-- 数据准备优先级：API > DB > UI。普通场景用唯一业务键隔离，不靠清理。
-- `POST /api/__reset`、改全局配置、批处理等共享资源操作必须打 `@isolated`。
-- 并行只由 Cucumber/JUnit Platform 场景级并行负责，Failsafe `forkCount=1`，不要叠乘。
-- 浏览器在环境准备阶段预装，运行期禁止自动下载：`PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1`。
-- 标签：`@smoke` 合并门禁，`@regression` 全量，`@api/@ui/@db` 分层，`@e2e` 跨层，`@wip/@quarantine` 默认不跑。
+- Test data preparation priority: API > DB > UI. Regular scenarios isolate data with unique business keys instead of cleanup.
+- Shared-resource operations such as `POST /api/__reset`, global config changes, and batch jobs must be tagged `@isolated`.
+- Parallelism has a single owner: Cucumber/JUnit Platform scenario-level parallelism. Failsafe stays at `forkCount=1`; never multiply the two.
+- Browsers are pre-installed during environment setup; runtime downloads are disabled via `PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1`.
+- Tags: `@smoke` merge gate, `@regression` full suite, `@api`/`@ui`/`@db` layer, `@e2e` cross-layer, `@wip`/`@quarantine` excluded by default.

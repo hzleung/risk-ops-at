@@ -42,7 +42,7 @@ public class CaseApiClient extends ApiClient {
         .when().patch("/cases/{id}/status");
   }
 
-  /** 仅供 @isolated 场景回种子状态；并行场景禁止调用，会踩其他场景的数据 */
+  /** Seed reset for @isolated scenarios only; parallel scenarios must never call this, it would clobber their data. */
   public Response reset() {
     return given().spec(spec()).when().post("/__reset");
   }

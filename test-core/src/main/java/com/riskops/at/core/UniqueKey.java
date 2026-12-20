@@ -4,7 +4,7 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.concurrent.atomic.AtomicLong;
 
-// 唯一业务键，并行隔离的地基。每个场景生成自己的标题后缀，造数和断言都带它，共享环境并行不串
+// Unique business key: the foundation of parallel isolation. Each scenario generates its own title suffix for data setup and assertions, so shared-environment runs never collide.
 public final class UniqueKey {
   private static final AtomicLong SEQ = new AtomicLong();
   private static final DateTimeFormatter FMT = DateTimeFormatter.ofPattern("yyyyMMddHHmmss");
