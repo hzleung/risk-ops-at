@@ -12,7 +12,7 @@ public class CaseListPage extends BasePage {
 
   public CaseListPage open() {
     page.navigate("/cases");
-    waitForApp();
+    page.getByPlaceholder("搜索案件编号或标题").waitFor();
     return this;
   }
 
@@ -26,6 +26,5 @@ public class CaseListPage extends BasePage {
 
   public void openCaseByTitle(String title) {
     link(title).click();
-    waitForApp();
   }
 }

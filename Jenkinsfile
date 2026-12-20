@@ -1,8 +1,8 @@
 pipeline {
     agent {
         docker {
-            image 'mcr.microsoft.com/playwright/java:v1.65.2-noble'
-            args '--ipc=host --init'
+      image 'mcr.microsoft.com/playwright/java:v1.65.2-noble'
+      args '--ipc=host --init'
         }
     }
 
@@ -10,6 +10,10 @@ pipeline {
         timestamps()
         timeout(time: 30, unit: 'MINUTES')
         disableConcurrentBuilds()
+        buildDiscarder(logRotator(
+          numToKeepStr: '20',
+          artifactNumToKeepStr: '10'
+        ))
     }
 
     parameters {
@@ -23,24 +27,29 @@ pipeline {
 
     stages {
         stage('Verify toolchain') {
-            steps {
-                sh 'java -version'
-                sh './mvnw -version'
-            }
+      steps {
+        sh 'java -version'
+        sh './mvnw -version'
+      }
         }
 
         stage('Run AT') {
-            steps {
-                sh "./mvnw -B -ntp -pl test-suites -am clean verify -Dtest.env=${params.TEST_ENV} -Dcucumber.filter.tags='${params.TAGS}'"
-            }
+      steps {
+        sh "./mvnw -B -ntp -pl test-suites -am clean verify -Dtest.env=${params.TEST_ENV} -Dcucumber.filter.tags='${params.TAGS}'"
+      }
         }
     }
 
     post {
         always {
-            sh './mvnw -B -ntp -pl test-suites allure:report || true'
-            junit testResults: 'test-suites/target/failsafe-reports/*.xml', allowEmptyResults: true
-            archiveArtifacts artifacts: 'test-suites/target/site/allure-maven-plugin/**,test-suites/target/cucumber.json', allowEmptyArchive: true, fingerprint: true
+      sh './mvnw -B -ntp -pl test-suites allure:report || true'
+      junit testResults: 'test-suites/target/failsafe-reports/*.xml', allowEmptyResults: true
+      archiveArtifacts artifacts: '''
+  test-suites/target/allure-results/**,
+  test-suites/target/site/allure-maven-plugin/**,
+  test-suites/target/cucumber.json
+''', allowEmptyArchive: true, fingerprint: true
         }
     }
 }
+

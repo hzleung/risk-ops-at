@@ -12,7 +12,7 @@ public class CaseDetailPage extends BasePage {
 
   public CaseDetailPage open(String caseId) {
     page.navigate("/cases/" + caseId);
-    waitForApp();
+    heading().waitFor();
     return this;
   }
 
@@ -22,11 +22,9 @@ public class CaseDetailPage extends BasePage {
 
   public void startReview() {
     button("开始复核").click();
-    waitForApp();
   }
 
   public void closeCase() {
     button("关闭案件").click();
-    waitForApp();
   }
 }

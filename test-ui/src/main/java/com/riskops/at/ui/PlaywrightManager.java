@@ -1,5 +1,6 @@
 package com.riskops.at.ui;
 
+import java.nio.file.Path;
 import java.util.Map;
 
 import com.microsoft.playwright.Browser;
@@ -35,8 +36,16 @@ public final class PlaywrightManager {
   }
 
   public static BrowserContext newContext() {
-    return browser().newContext(new Browser.NewContextOptions()
-        .setBaseURL(TestConfig.baseUrl()));
+    return newContext(null);
+  }
+
+  public static BrowserContext newContext(Path videoDir) {
+    Browser.NewContextOptions options = new Browser.NewContextOptions().setBaseURL(TestConfig.baseUrl());
+
+    if (videoDir != null) {
+      options.setRecordVideoDir(videoDir).setRecordVideoSize(1280, 720);
+    }
+    return browser().newContext(options);
   }
 
   public static void shutdownThread() {

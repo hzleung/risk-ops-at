@@ -12,7 +12,7 @@ public class CaseNewPage extends BasePage {
 
   public CaseNewPage open() {
     page.navigate("/cases/new");
-    waitForApp();
+    createButton().waitFor();
     return this;
   }
 
@@ -30,6 +30,5 @@ public class CaseNewPage extends BasePage {
 
   public void submit() {
     createButton().click();
-    waitForApp();
   }
 }

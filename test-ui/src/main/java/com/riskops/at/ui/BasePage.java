@@ -3,7 +3,6 @@ package com.riskops.at.ui;
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.options.AriaRole;
-import com.microsoft.playwright.options.LoadState;
 
 public abstract class BasePage {
 
@@ -15,10 +14,6 @@ public abstract class BasePage {
 
   public Page page() {
     return page;
-  }
-
-  protected void waitForApp() {
-    page.waitForLoadState(LoadState.NETWORKIDLE);
   }
 
   protected Locator button(String name) {

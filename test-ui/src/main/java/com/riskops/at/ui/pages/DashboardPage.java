@@ -11,7 +11,7 @@ public class DashboardPage extends BasePage {
 
   public DashboardPage open() {
     page.navigate("/dashboard");
-    waitForApp();
+    summary().waitFor();
     return this;
   }
 

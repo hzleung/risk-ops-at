@@ -24,3 +24,9 @@ Feature: 案件接口与跨层流转
   Scenario: 回种子状态时独占运行
     When 重置案件数据到种子状态
     Then 种子案件总数应为 8
+
+  @contract
+  Scenario: 审核员流转案件时接口响应符合契约
+    Given 审核员通过接口准备一笔待复核的高风险案件
+    When 审核员通过接口将当前案件流转到 "reviewing"
+    Then 最近一次接口响应符合案件状态契约

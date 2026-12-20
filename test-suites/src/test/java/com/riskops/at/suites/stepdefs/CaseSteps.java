@@ -8,7 +8,12 @@ import com.riskops.at.ui.pages.CaseListPage;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import static org.awaitility.Awaitility.await;
+
+import java.time.Duration;
+
 import static org.assertj.core.api.Assertions.assertThat;
+import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 
 public class CaseSteps {
 
@@ -24,6 +29,7 @@ public class CaseSteps {
     var response = new CaseApiClient("reviewer")
         .createCase(world.caseTitle, "high", "AT 造数备注");
     assertThat(response.statusCode()).isEqualTo(201);
+    response.then().body(matchesJsonSchemaInClasspath("schemas/case-create-response.json"));
     world.caseId = response.jsonPath().getString("id");
     world.lastResponse = response;
   }
@@ -51,9 +57,15 @@ public class CaseSteps {
 
   @Then("接口查询案件状态应为 {string}")
   public void assertCaseStatus(String expected) {
-    var response = new CaseApiClient("reviewer").getCase(world.caseId);
-    assertThat(response.statusCode()).isEqualTo(200);
-    assertThat(response.jsonPath().getString("status")).isEqualTo(expected);
+    await()
+        .atMost(Duration.ofSeconds(10))
+        .pollInterval(Duration.ofMillis(250))
+        .untilAsserted(() -> {
+          var response = new CaseApiClient("reviewer").getCase(world.caseId);
+          assertThat(response.statusCode()).isEqualTo(200);
+          response.then().body(matchesJsonSchemaInClasspath("schemas/case-detail-response.json"));
+          assertThat(response.jsonPath().getString("status")).isEqualTo(expected);
+        });
   }
 
   @Then("接口应返回状态码 {int}")
@@ -72,5 +84,19 @@ public class CaseSteps {
     var response = new CaseApiClient("reviewer").health();
     assertThat(response.statusCode()).isEqualTo(200);
     assertThat(response.jsonPath().getInt("total")).isEqualTo(expected);
+  }
+
+  @When("审核员通过接口将当前案件流转到 {string}")
+  public void transitionCurrentCase(String status) {
+    world.lastResponse = new CaseApiClient("reviewer")
+        .transitionStatus(world.caseId, status);
+  }
+
+  @Then("最近一次接口响应符合案件状态契约")
+  public void assertLatestResponseMatchesCaseStatusContract() {
+    assertThat(world.lastResponse.statusCode()).isEqualTo(200);
+
+    world.lastResponse.then().body(
+        matchesJsonSchemaInClasspath("schemas/case-status-response.json"));
   }
 }

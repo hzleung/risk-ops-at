@@ -12,7 +12,7 @@ public class AuditPage extends BasePage {
 
   public AuditPage open() {
     page.navigate("/audit");
-    waitForApp();
+    heading().waitFor();
     return this;
   }
 

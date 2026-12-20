@@ -13,7 +13,7 @@ public final class UniqueKey {
   }
 
   public static String next(String prefix) {
-    return "%s-%s-%04d-T%d".formatted(prefix, LocalDateTime.now().format(FMT), SEQ.incrementAndGet() % 10000,
+    return "%s-%s-%04d-T%d".formatted(prefix, LocalDateTime.now().format(FMT), SEQ.incrementAndGet(),
         Thread.currentThread().threadId() % 100);
   }
 }
