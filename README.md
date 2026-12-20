@@ -2,20 +2,62 @@
 
 E2E automation test framework for the Risk Ops Platform: Java 21 + JUnit 6 + Cucumber BDD + Playwright + REST Assured + Allure.
 
+## Prerequisites
+
+- JDK 21
+- Risk Ops Platform running locally: host on port 4200, cases-remote on 4201, API on 3333
+- Docker running (only needed for the DB demo scenario, which uses Testcontainers PostgreSQL)
+
 ## Run locally
 
-Prerequisites: Risk Ops running (host 4200, cases-remote 4201, API 3333), JDK 21.
-
 ```powershell
-# Smoke
+# Smoke (merge gate)
 .\mvnw.cmd -pl test-suites -am verify "-Dcucumber.filter.tags=@smoke and not @wip and not @quarantine"
 
 # Full regression
 .\mvnw.cmd -pl test-suites -am clean verify "-Dcucumber.filter.tags=@regression and not @wip and not @quarantine"
-
-# Allure report
-.\mvnw.cmd -pl test-suites allure:report
 ```
+
+## View the Allure report locally
+
+Generate the static report, then either open it via a local HTTP server or use the Maven plugin's built-in server:
+
+```powershell
+# Option A: generate static report files
+.\mvnw.cmd -pl test-suites allure:report
+# Output: test-suites\target\site\allure-maven-plugin\index.html
+# Serve that folder over HTTP (opening index.html via file:// will not load data).
+
+# Option B: generate and serve in one step (opens the report in your browser)
+.\mvnw.cmd -pl test-suites allure:serve
+```
+
+## Publish the report to GitHub Pages
+
+The report is hosted as a static site so stakeholders can open it from a fixed link:
+
+- Main report: https://hzleung.github.io/risk-ops-at/
+- Failure-evidence demo: https://hzleung.github.io/risk-ops-at/failure-demo/
+
+Publishing pushes the generated report to the `gh-pages` branch (report files only; `main` stays clean). The `publish-report.ps1` script in the project root does this with safety checks: it stops if the report is missing or contains sensitive file names, and asks for confirmation before pushing.
+
+```powershell
+# 1. Run the full regression and generate the report (see above), verify the numbers.
+# 2. Publish the main report to the site root:
+.\publish-report.ps1
+
+# Publish a report to a sub-path instead (e.g. the failure-evidence demo).
+# This only replaces that sub-folder; the main report is untouched.
+.\publish-report.ps1 -SubPath failure-demo
+```
+
+First-time setup (once): after the first publish creates the `gh-pages` branch, open the GitHub repository, go to **Settings -> Pages**, choose **Deploy from a branch**, select branch `gh-pages` and folder `/ (root)`, then save. The site usually goes live within about a minute. Later publishes update the same link; no settings change needed.
+
+Notes:
+
+- Republishing the main report preserves the `failure-demo` sub-folder, and vice versa.
+- If PowerShell blocks the script, run `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass` first.
+- The system under test uses fake data only, so the public report contains no sensitive information. For a real internal system, host the report on internal CI (e.g. Jenkins Allure) instead.
 
 ## Rules
 
