@@ -1,25 +1,42 @@
 ﻿<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AT Framework - Performance Evidence</title>
-<style>body{font-family:system-ui,sans-serif;margin:40px;color:#10243B;background:#F3F6FA}
-.card{background:#fff;border-radius:12px;padding:24px;max-width:760px;margin:auto}
-a{color:#2F75B5}pre{background:#F3F6FA;padding:16px;border-radius:8px;white-space:pre-wrap}</style>
-</head><body><div class="card">
-<h1>Performance Evidence</h1>
-<p>Local POC run against the Risk Ops demo system (fake data, demo delay off).
-Method and gates are the point; capacity conclusions need a real SIT environment.</p>
-<pre># Performance run 20261223-2129
-
-Environment: local Risk Ops (API_DELAY_MS=0)
-
-- k6 load: 6264 requests, p(95) 1.03 ms, error rate 0.00%
-- Lighthouse: score 82, LCP 1.8 s, CLS 0, TBT 680 ms
-
-All thresholds and budgets passed.
-</pre>
-<ul>
-<li><a href="lighthouse.html">Lighthouse report (dashboard)</a></li>
-<li><a href="k6-load-summary.json">k6 load summary (JSON)</a></li>
-<li><a href="k6-smoke-summary.json">k6 smoke summary (JSON)</a></li>
-</ul>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:#F3F6FA;color:#10243B}
+.hero{background:#10243B;color:#fff;padding:44px 24px 36px}
+.wrap{max-width:880px;margin:auto}
+.eyebrow{font-size:11px;letter-spacing:2px;color:#7FB3D9}
+h1{margin:10px 0 8px;font-size:34px;line-height:1.15}
+.hero p{margin:0;color:#B9CBDD;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;padding:26px 24px 6px}
+.card{background:#fff;border-radius:12px;padding:20px;box-shadow:0 1px 4px rgba(16,36,59,.06)}
+.num{font-size:34px;font-weight:700}
+.teal{color:#168C8C}
+.label{font-size:12px;color:#5B7186;margin-top:4px}
+.meta{padding:16px 24px 0;font-size:13px;color:#5B7186}
+.actions{display:flex;gap:10px;flex-wrap:wrap;padding:20px 24px 6px}
+.btn{background:#2F75B5;color:#fff;padding:11px 20px;border-radius:8px;font-size:13px;font-weight:600;text-decoration:none}
+.btn.ghost{background:#fff;color:#2F75B5;border:1px solid #C9D6E4}
+.note{padding:16px 24px 34px;font-size:12px;color:#8296AB}
+</style></head><body>
+<div class="hero"><div class="wrap">
+<div class="eyebrow">AT FRAMEWORK 路 PERFORMANCE EVIDENCE</div>
+<h1>Performance, measured<br>with gates.</h1>
+<p>Local POC run 路 23 12月 2026 路 Risk Ops demo system (fake data, demo delay off)</p>
+</div></div>
+<div class="wrap">
+<div class="cards">
+<div class="card"><div class="num teal">82</div><div class="label">Lighthouse score</div></div>
+<div class="card"><div class="num">1.8s</div><div class="label">LCP (budget 2.5s)</div></div>
+<div class="card"><div class="num">1.03ms</div><div class="label">k6 p95 (gate 100ms)</div></div>
+<div class="card"><div class="num teal">0.00%</div><div class="label">Error rate 路 6264 requests</div></div>
+</div>
+<div class="meta">CLS 0 路 TBT 680ms (budget 800ms) 路 stepped load to 20 VUs 路 all thresholds and budgets passed</div>
+<div class="actions">
+<a class="btn" href="lighthouse.html">Open Lighthouse report</a>
+<a class="btn ghost" href="k6-load-summary.json">k6 load summary (JSON)</a>
+<a class="btn ghost" href="summary.md">Run summary</a>
+</div>
+<div class="note">Method and gates are the point; capacity conclusions need a real SIT environment.</div>
 </div></body></html>
