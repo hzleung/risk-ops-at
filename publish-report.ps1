@@ -77,7 +77,7 @@ try {
         # Update existing gh-pages if present, otherwise create orphan branch.
         # Use ls-remote to probe: git fetch on a missing branch writes to
         # stderr, which PowerShell 5.1 turns into a terminating error.
-        & git ls-remote --exit-code origin "refs/heads/$Branch" *> $null
+        cmd /c "git ls-remote --exit-code origin refs/heads/$Branch >nul 2>&1"
         if ($LASTEXITCODE -eq 0) {
             Invoke-Git fetch -q --depth 1 origin $Branch
             Invoke-Git checkout -q -B $Branch FETCH_HEAD
@@ -97,7 +97,7 @@ try {
         } else {
             $TargetDir = $TempDir
             Get-ChildItem $TempDir -Force |
-                Where-Object { $_.Name -notin @('.git', 'history.jsonl', 'failure-demo') } |
+                Where-Object { $_.Name -notin @('.git', 'history.jsonl', 'failure-demo', 'performance') } |
                 Remove-Item -Recurse -Force
         }
 
