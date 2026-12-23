@@ -1,0 +1,25 @@
+﻿<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>AT Framework - Performance Evidence</title>
+<style>body{font-family:system-ui,sans-serif;margin:40px;color:#10243B;background:#F3F6FA}
+.card{background:#fff;border-radius:12px;padding:24px;max-width:760px;margin:auto}
+a{color:#2F75B5}pre{background:#F3F6FA;padding:16px;border-radius:8px;white-space:pre-wrap}</style>
+</head><body><div class="card">
+<h1>Performance Evidence</h1>
+<p>Local POC run against the Risk Ops demo system (fake data, demo delay off).
+Method and gates are the point; capacity conclusions need a real SIT environment.</p>
+<pre># Performance run 20261223-2129
+
+Environment: local Risk Ops (API_DELAY_MS=0)
+
+- k6 load: 6264 requests, p(95) 1.03 ms, error rate 0.00%
+- Lighthouse: score 82, LCP 1.8 s, CLS 0, TBT 680 ms
+
+All thresholds and budgets passed.
+</pre>
+<ul>
+<li><a href="lighthouse.html">Lighthouse report (dashboard)</a></li>
+<li><a href="k6-load-summary.json">k6 load summary (JSON)</a></li>
+<li><a href="k6-smoke-summary.json">k6 smoke summary (JSON)</a></li>
+</ul>
+</div></body></html>
