@@ -29,27 +29,26 @@ pipeline {
         stage('Verify toolchain') {
       steps {
         sh 'java -version'
-        sh './mvnw -version'
+        sh 'cd functional && ./mvnw -version'
       }
         }
 
         stage('Run AT') {
       steps {
-        sh "./mvnw -B -ntp -pl test-suites -am clean verify -Dtest.env=${params.TEST_ENV} -Dcucumber.filter.tags='${params.TAGS}'"
+        sh "cd functional && ./mvnw -B -ntp -pl test-suites -am clean verify -Dtest.env=${params.TEST_ENV} -Dcucumber.filter.tags='${params.TAGS}'"
       }
         }
     }
 
     post {
         always {
-      sh './mvnw -B -ntp -pl test-suites allure:report || true'
-      junit testResults: 'test-suites/target/failsafe-reports/*.xml', allowEmptyResults: true
+      sh 'cd functional && ./mvnw -B -ntp -pl test-suites allure:report || true'
+      junit testResults: 'functional/test-suites/target/failsafe-reports/*.xml', allowEmptyResults: true
       archiveArtifacts artifacts: '''
-  test-suites/target/allure-results/**,
-  test-suites/target/site/allure-maven-plugin/**,
-  test-suites/target/cucumber.json
+  functional/test-suites/target/allure-results/**,
+  functional/test-suites/target/site/allure-maven-plugin/**,
+  functional/test-suites/target/cucumber.json
 ''', allowEmptyArchive: true, fingerprint: true
         }
     }
 }
-

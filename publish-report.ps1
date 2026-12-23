@@ -4,7 +4,7 @@
 #   .\publish-report.ps1                      (main report, site root)
 #   .\publish-report.ps1 -SubPath failure-demo (demo report, sub folder)
 # Prerequisite: full regression done and report generated:
-#   .\mvnw.cmd -pl test-suites allure:report
+#   cd functional; .\mvnw.cmd -pl test-suites allure:report
 # NOTE: keep this file ASCII-only. Windows PowerShell 5.1 misreads
 # UTF-8 without BOM and breaks on non-ASCII characters.
 
@@ -16,7 +16,7 @@ if ($SubPath -and $SubPath -notmatch '^[A-Za-z0-9/_-]+$') {
     throw "Invalid -SubPath: $SubPath"
 }
 
-$ReportDir = Join-Path $PWD 'test-suites\target\site\allure-maven-plugin'
+$ReportDir = Join-Path $PWD 'functional\test-suites\target\site\allure-maven-plugin'
 $Branch = 'gh-pages'
 
 function Invoke-Git {
@@ -36,7 +36,7 @@ if ($LASTEXITCODE -ne 0) {
 # Guard 2: report must exist
 $IndexHtml = Join-Path $ReportDir 'index.html'
 if (-not (Test-Path $IndexHtml)) {
-    throw "Report not found: $IndexHtml. Generate it first: .\mvnw.cmd -pl test-suites allure:report"
+    throw "Report not found: $IndexHtml. Generate it first: cd functional; .\mvnw.cmd -pl test-suites allure:report"
 }
 
 # Guard 3: no sensitive file names inside the report

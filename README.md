@@ -2,6 +2,13 @@
 
 E2E automation test framework for the Risk Ops Platform: Java 21 + JUnit 6 + Cucumber BDD + Playwright + REST Assured + Allure.
 
+## Repository structure
+
+- `functional/` - functional automation framework (Java 21, JUnit 6, Cucumber BDD, Playwright, REST Assured, JDBC, Allure), five Maven modules: `test-core`, `test-ui`, `test-api`, `test-db`, `test-suites`.
+- `performance/` - page performance (Lighthouse) and API load testing (k6).
+- `publish-report.ps1` - publishes the functional Allure report to GitHub Pages.
+- `Jenkinsfile` - CI pipeline template for the functional suite.
+
 ## Prerequisites
 
 - JDK 21
@@ -11,6 +18,8 @@ E2E automation test framework for the Risk Ops Platform: Java 21 + JUnit 6 + Cuc
 ## Run locally
 
 ```powershell
+cd functional
+
 # Smoke (merge gate)
 .\mvnw.cmd -pl test-suites -am verify "-Dcucumber.filter.tags=@smoke and not @wip and not @quarantine"
 
@@ -23,9 +32,11 @@ E2E automation test framework for the Risk Ops Platform: Java 21 + JUnit 6 + Cuc
 Generate the static report, then either open it via a local HTTP server or use the Maven plugin's built-in server:
 
 ```powershell
+cd functional
+
 # Option A: generate static report files
 .\mvnw.cmd -pl test-suites allure:report
-# Output: test-suites\target\site\allure-maven-plugin\index.html
+# Output: functional\test-suites\target\site\allure-maven-plugin\index.html
 # Serve that folder over HTTP (opening index.html via file:// will not load data).
 
 # Option B: generate and serve in one step (opens the report in your browser)
