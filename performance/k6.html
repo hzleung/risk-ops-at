@@ -31,26 +31,26 @@ a{color:#2F75B5}
 </div></div>
 <div class="wrap">
 <div class="cards">
-<div class="card"><div class="num">0.97ms</div><div class="label">Load p95 (gate 100ms)</div></div>
+<div class="card"><div class="num">1.03ms</div><div class="label">Load p95 (gate 100ms)</div></div>
 <div class="card"><div class="num">6,265</div><div class="label">Load requests</div></div>
 <div class="card"><div class="num teal">0.00%</div><div class="label">Error rate</div></div>
-<div class="card"><div class="num teal">3,600</div><div class="label">Mixed checks passed</div></div>
+<div class="card"><div class="num teal">3,599</div><div class="label">Mixed checks passed</div></div>
 </div>
 <div class="panel"><h2>p95 latency vs gate</h2>
 <div class="row">
-  <div class="row-head"><span>GET /api/cases (stepped load to 20 VUs)</span><strong>p95 0.97 ms</strong></div>
+  <div class="row-head"><span>GET /api/cases (stepped load to 20 VUs)</span><strong>p95 1.03 ms</strong></div>
   <div class="track"><div class="fill" style="width:1.0%"></div></div>
-  <div class="row-meta">gate p95 &lt; 100 ms &middot; 6,265 requests &middot; headroom 103x</div>
+  <div class="row-meta">gate p95 &lt; 100 ms &middot; 6,265 requests &middot; headroom 97x</div>
 </div>
 <div class="row">
-  <div class="row-head"><span>GET /api/cases (mixed, 16 read VUs)</span><strong>p95 1.78 ms</strong></div>
-  <div class="track"><div class="fill" style="width:1.8%"></div></div>
-  <div class="row-meta">gate p95 &lt; 100 ms &middot; headroom 56x</div>
+  <div class="row-head"><span>GET /api/cases (mixed, 16 read VUs)</span><strong>p95 1.93 ms</strong></div>
+  <div class="track"><div class="fill" style="width:1.9%"></div></div>
+  <div class="row-meta">gate p95 &lt; 100 ms &middot; headroom 52x</div>
 </div>
 <div class="row">
-  <div class="row-head"><span>POST /api/cases (mixed, 4 write VUs)</span><strong>p95 1.20 ms</strong></div>
-  <div class="track"><div class="fill" style="width:0.8%"></div></div>
-  <div class="row-meta">gate p95 &lt; 150 ms &middot; headroom 125x</div>
+  <div class="row-head"><span>POST /api/cases (mixed, 4 write VUs)</span><strong>p95 1.74 ms</strong></div>
+  <div class="track"><div class="fill" style="width:1.2%"></div></div>
+  <div class="row-meta">gate p95 &lt; 150 ms &middot; headroom 86x</div>
 </div></div>
 <div class="note">Bars show p95 as a share of its gate; shorter is more headroom. Raw data: <a href="k6-load-summary.json">load JSON</a> &middot; <a href="k6-mixed-summary.json">mixed JSON</a>. Method and gates are the point; capacity conclusions need a real SIT environment.</div>
 </div></body></html>
