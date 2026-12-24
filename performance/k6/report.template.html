@@ -118,6 +118,55 @@
       margin-top: 5px
     }
 
+    .panel {
+      background: #fff;
+      border-radius: 12px;
+      margin: 20px 24px 6px;
+      padding: 22px;
+      box-shadow: 0 1px 4px rgba(16, 36, 59, .06)
+    }
+
+    .panel h2 {
+      margin: 0 0 16px;
+      font-size: 16px
+    }
+
+    .glossary {
+      margin: 0
+    }
+
+    .glossary div {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 16px;
+      padding: 10px 0;
+      border-top: 1px solid #E4ECF4
+    }
+
+    .glossary div:first-child {
+      border-top: none;
+      padding-top: 0
+    }
+
+    .glossary dt {
+      font-size: 13px;
+      font-weight: 600
+    }
+
+    .glossary dd {
+      margin: 0;
+      font-size: 13px;
+      color: #5B7186;
+      line-height: 1.6
+    }
+
+    @media(max-width:640px) {
+      .glossary div {
+        grid-template-columns: 1fr;
+        gap: 3px
+      }
+    }
+
     .note {
       padding: 16px 24px 34px;
       font-size: 12px;
@@ -125,6 +174,39 @@
     }
 
     a {
+      color: #2F75B5
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 20px 24px 6px
+    }
+
+    .btn {
+      background: #2F75B5;
+      color: #fff;
+      padding: 11px 20px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none
+    }
+
+    .btn.ghost {
+      background: #fff;
+      color: #2F75B5;
+      border: 1px solid #C9D6E4
+    }
+
+    .raw {
+      padding: 10px 24px 0;
+      font-size: 12px;
+      color: #8296AB
+    }
+
+    .raw a {
       color: #2F75B5
     }
   </style>
@@ -160,13 +242,51 @@
     <div class="panel">
       <h2>p95 latency vs gate</h2>{{ROWS}}
     </div>
-    <div class="note">Full time-series reports: <a href="k6-load-dashboard.html">load dashboard</a> &middot; <a
-        href="k6-mixed-dashboard.html">mixed dashboard</a>. Raw data: <a href="k6-load-summary.json">load JSON</a>
-      &middot;
-      <a href="k6-mixed-summary.json">mixed JSON</a>. Method and gates are the point; capacity conclusions need a real
-      SIT
-      environment.
+    <div class="actions">
+      <a class="btn ghost" href="k6-load-dashboard.html">Load dashboard (time series)</a>
+      <a class="btn ghost" href="k6-mixed-dashboard.html">Mixed dashboard (time series)</a>
     </div>
+    <div class="raw">Raw data: <a href="k6-load-summary.json">load JSON</a> &middot; <a
+        href="k6-mixed-summary.json">mixed
+        JSON</a></div>
+    <div class="panel">
+      <h2>Metric definitions</h2>
+      <dl class="glossary">
+        <div>
+          <dt>p95 latency</dt>
+          <dd>95% of requests complete within this time, measured per endpoint.</dd>
+        </div>
+        <div>
+          <dt>Gate</dt>
+          <dd>The p95 acceptance limit for the endpoint. The bar shows p95 as a share of this limit.</dd>
+        </div>
+        <div>
+          <dt>Headroom</dt>
+          <dd>How many times faster the measured p95 is than its gate. Higher values indicate more margin before the
+            limit
+            is reached.</dd>
+        </div>
+        <div>
+          <dt>VUs (virtual users)</dt>
+          <dd>Simulated concurrent users. The mixed scenario runs 16 reading and 4 writing at the same time, an 80/20
+            read/write ratio.</dd>
+        </div>
+        <div>
+          <dt>Error rate</dt>
+          <dd>Share of requests that failed during the load test.</dd>
+        </div>
+        <div>
+          <dt>Checks</dt>
+          <dd>Assertions verified on individual responses, such as status codes for list and create operations.</dd>
+        </div>
+        <div>
+          <dt>Time-series dashboard</dt>
+          <dd>Full timeline of latency, throughput, virtual users and errors across the run, showing whether the system
+            remained stable as load increased.</dd>
+        </div>
+      </dl>
+    </div>
+    <div class="note">Method and gates are the point; capacity conclusions need a real SIT environment.</div>
   </div>
 </body>
 
