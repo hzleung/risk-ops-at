@@ -85,7 +85,7 @@ if (Test-Path $LoadJson) {
 
 $MixedJson = Join-Path $OutDir 'k6-mixed-summary.json'
 if (Test-Path $MixedJson) {
-  $MixedLine = node -e "const m=require(process.argv[1]).metrics;console.log('- k6 mixed (80% read / 20% write): list p(95) '+m['http_req_duration{name:list}']['p(95)'].toFixed(2)+' ms, create p(95) '+m['http_req_duration{name:create}']['p(95)'].toFixed(2)+' ms, checks '+m.checks.value)" $MixedJson
+  $MixedLine = node -e "const m=require(process.argv[1]).metrics;console.log('- k6 mixed (80% read / 20% write): list p(95) '+m['http_req_duration{name:list}']['p(95)'].toFixed(2)+' ms, create p(95) '+m['http_req_duration{name:create}']['p(95)'].toFixed(2)+' ms, checks passed '+m.checks.passes)" $MixedJson
 }
 
 $LhJson = Join-Path $OutDir 'lighthouse-dashboard.report.json'
