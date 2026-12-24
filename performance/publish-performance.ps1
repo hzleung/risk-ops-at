@@ -75,6 +75,13 @@ try {
       Copy-Item $MixedSummary $TargetDir
     }
 
+    foreach ($Dash in 'k6-load-dashboard.html', 'k6-mixed-dashboard.html') {
+      $DashPath = Join-Path $SourceDir $Dash
+      if (Test-Path $DashPath) {
+        Copy-Item $DashPath $TargetDir
+      }
+    }
+
     $ProdReport = Join-Path $Root 'performance\artifacts\lighthouse-prod-dashboard.report.html'
     if (Test-Path $ProdReport) {
       Copy-Item $ProdReport (Join-Path $TargetDir 'lighthouse-prod.html')

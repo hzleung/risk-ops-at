@@ -45,14 +45,21 @@ if ($LASTEXITCODE -ne 0) { $Failures += 'k6 smoke' }
 
 if (-not $SkipLoad) {
   Write-Host '== k6 load (5 to 20 VUs, about 5 minutes) =='
+  $env:K6_WEB_DASHBOARD = 'true'
+  $env:K6_WEB_DASHBOARD_OPEN = 'false'
+  $env:K6_WEB_DASHBOARD_EXPORT = "$OutDir\k6-load-dashboard.html"
   k6 run --summary-export="$OutDir\k6-load-summary.json" performance/k6/load.js
   if ($LASTEXITCODE -ne 0) { $Failures += 'k6 load' }
 }
 
 if (-not $SkipLoad) {
   Write-Host '== k6 mixed read/write (16 read + 4 write VUs, about 2 minutes) =='
+  $env:K6_WEB_DASHBOARD = 'true'
+  $env:K6_WEB_DASHBOARD_OPEN = 'false'
+  $env:K6_WEB_DASHBOARD_EXPORT = "$OutDir\k6-mixed-dashboard.html"
   k6 run --summary-export="$OutDir\k6-mixed-summary.json" performance/k6/mixed.js
   if ($LASTEXITCODE -ne 0) { $Failures += 'k6 mixed' }
+  Remove-Item Env:K6_WEB_DASHBOARD, Env:K6_WEB_DASHBOARD_OPEN, Env:K6_WEB_DASHBOARD_EXPORT -ErrorAction SilentlyContinue
 }
 
 Start-Sleep -Seconds 15
