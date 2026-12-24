@@ -80,10 +80,7 @@ try {
       Copy-Item $ProdReport (Join-Path $TargetDir 'lighthouse-prod.html')
     }
 
-    node (Join-Path $Root 'performance\generate-k6-report.mjs') $SourceDir (Join-Path $TargetDir 'k6.html')
-    if ($LASTEXITCODE -ne 0) { throw 'k6 report generation failed' }
-
-    node (Join-Path $Root 'performance\generate-k6-report.mjs') $SourceDir (Join-Path $TargetDir 'k6.html')
+    node (Join-Path $Root 'performance\k6\generate-report.mjs') $SourceDir (Join-Path $TargetDir 'k6.html')
     if ($LASTEXITCODE -ne 0) { throw 'k6 report generation failed' }
 
     $SummaryRaw = Get-Content (Join-Path $SourceDir 'summary.md') -Raw

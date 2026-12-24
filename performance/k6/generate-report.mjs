@@ -1,5 +1,5 @@
-// Generates k6.html from k6 summary JSON files in a run artifacts folder.
-// Usage: node performance/generate-k6-report.mjs <artifactsDir> <outputHtml>
+// Generates k6.html from k6 summary JSON files + report.template.html.
+// Usage: node performance/k6/generate-report.mjs <artifactsDir> <outputHtml>
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 
