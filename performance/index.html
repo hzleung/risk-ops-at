@@ -104,6 +104,55 @@
       border: 1px solid #C9D6E4
     }
 
+    .panel {
+      background: #fff;
+      border-radius: 12px;
+      margin: 20px 24px 6px;
+      padding: 22px;
+      box-shadow: 0 1px 4px rgba(16, 36, 59, .06)
+    }
+
+    .panel h2 {
+      margin: 0 0 16px;
+      font-size: 16px
+    }
+
+    .glossary {
+      margin: 0
+    }
+
+    .glossary div {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 16px;
+      padding: 10px 0;
+      border-top: 1px solid #E4ECF4
+    }
+
+    .glossary div:first-child {
+      border-top: none;
+      padding-top: 0
+    }
+
+    .glossary dt {
+      font-size: 13px;
+      font-weight: 600
+    }
+
+    .glossary dd {
+      margin: 0;
+      font-size: 13px;
+      color: #5B7186;
+      line-height: 1.6
+    }
+
+    @media(max-width:640px) {
+      .glossary div {
+        grid-template-columns: 1fr;
+        gap: 3px
+      }
+    }
+
     .note {
       padding: 16px 24px 34px;
       font-size: 12px;
@@ -146,10 +195,58 @@
     <div class="meta">Mixed read/write load (16 read + 4 write VUs): list p95 1.61ms, create p95
       1.19ms, 3600 checks passed, error rate 0%</div>
     <div class="actions">
-      <a class="btn" href="lighthouse.html">Lighthouse report (local dev)</a>
+      <a class="btn ghost" href="lighthouse.html">Lighthouse report (local dev)</a>
       <a class="btn ghost" href="lighthouse-prod.html">Lighthouse report (production)</a>
       <a class="btn ghost" href="k6.html">k6 results</a>
       <a class="btn ghost" href="summary.md">Run summary</a>
+    </div>
+    <div class="panel">
+      <h2>Metric definitions</h2>
+      <dl class="glossary">
+        <div>
+          <dt>Lighthouse score</dt>
+          <dd>Composite page-performance score from Google Lighthouse, out of 100. Scores of 90 and above are rated
+            good.
+          </dd>
+        </div>
+        <div>
+          <dt>LCP (Largest Contentful Paint)</dt>
+          <dd>Time until the main content of the page is rendered. The accepted threshold is 2.5 seconds or less.</dd>
+        </div>
+        <div>
+          <dt>CLS (Cumulative Layout Shift)</dt>
+          <dd>Measures unexpected movement of page content during loading. A value of 0 indicates a fully stable layout.
+          </dd>
+        </div>
+        <div>
+          <dt>TBT (Total Blocking Time)</dt>
+          <dd>Total time the page is unresponsive to input during loading. Lower values indicate smoother interaction.
+          </dd>
+        </div>
+        <div>
+          <dt>p95 latency</dt>
+          <dd>95% of requests complete within this time. It reflects the slower tail of requests more accurately than an
+            average.</dd>
+        </div>
+        <div>
+          <dt>Error rate</dt>
+          <dd>Share of requests that failed during the load test. 0% means no request failed under load.</dd>
+        </div>
+        <div>
+          <dt>Budget / gate</dt>
+          <dd>Predefined acceptance limits for each metric. Exceeding a limit fails the run automatically.</dd>
+        </div>
+        <div>
+          <dt>VUs (virtual users)</dt>
+          <dd>Simulated concurrent users generating load. 20 VUs represent 20 users operating at the same time.</dd>
+        </div>
+        <div>
+          <dt>Checks</dt>
+          <dd>Assertions verified on individual responses during the test, for example confirming each created case
+            returned
+            success.</dd>
+        </div>
+      </dl>
     </div>
     <div class="note">Method and gates are the point; capacity conclusions need a real SIT environment.</div>
   </div>
