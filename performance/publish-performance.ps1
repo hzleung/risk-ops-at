@@ -26,6 +26,11 @@ $SourceDir = $Latest.FullName
 Write-Host "Publishing artifacts from: $SourceDir"
 Get-Content (Join-Path $SourceDir 'summary.md') | ForEach-Object { Write-Host "  $_" }
 
+$SummaryCheck = Get-Content (Join-Path $SourceDir 'summary.md') -Raw
+if ($SummaryCheck -match 'FAILED:') {
+  throw 'Latest run FAILED its gates. Fix and rerun run-perf.ps1 instead of publishing a failed run.'
+}
+
 $Answer = Read-Host 'Type y to publish to /performance/'
 if ($Answer -ne 'y') {
   Write-Host 'Cancelled, nothing published.'
