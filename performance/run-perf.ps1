@@ -1,11 +1,4 @@
-# run-perf.ps1
-# One-click performance run: k6 smoke + k6 load + Lighthouse with budget.
-# Prerequisite: Risk Ops running with API_DELAY_MS=0 (demo delay off):
-#   $env:API_DELAY_MS="0"; npm run dev:all   (in the risk-ops-platform repo)
-# Usage (from risk-ops-at root):
-#   .\performance\run-perf.ps1            full run (about 6 minutes)
-#   .\performance\run-perf.ps1 -SkipLoad  smoke + Lighthouse only (about 1 minute)
-# NOTE: keep this file ASCII-only (Windows PowerShell 5.1 encoding).
+#   .\performance\run-perf.ps1            full run (about 8 minutes)
 
 param([switch]$SkipLoad)
 
@@ -62,6 +55,7 @@ if (-not $SkipLoad) {
   if ($LASTEXITCODE -ne 0) { $Failures += 'k6 mixed' }
 }
 
+Start-Sleep -Seconds 15
 Write-Host '== Lighthouse (dashboard, with budget) =='
 npx -y lighthouse http://localhost:4200 --output html --output json `
   --output-path "$OutDir\lighthouse-dashboard" `
@@ -69,6 +63,12 @@ npx -y lighthouse http://localhost:4200 --output html --output json `
   --budget-path=performance/lighthouse/budget.json `
   --no-enable-error-reporting --quiet
 if ($LASTEXITCODE -ne 0) { $Failures += 'lighthouse budget' }
+
+$LhCheck = Join-Path $OutDir 'lighthouse-dashboard.report.json'
+if (Test-Path $LhCheck) {
+  node -e "const a=require(process.argv[1]).audits;const bad=[];if(a['largest-contentful-paint'].numericValue>2500)bad.push('LCP');if(a['cumulative-layout-shift'].numericValue>0.1)bad.push('CLS');if(a['total-blocking-time'].numericValue>800)bad.push('TBT');if(bad.length){console.log('budget exceeded: '+bad.join(','));process.exit(1)}" $LhCheck
+  if ($LASTEXITCODE -ne 0) { $Failures += 'lighthouse budget values' }
+}
 
 Write-Host '== Summary =='
 $Lines = @("# Performance run $Stamp", '', "Environment: local Risk Ops (API_DELAY_MS=0)", '')
@@ -86,6 +86,7 @@ if (Test-Path $LoadJson) {
 $MixedJson = Join-Path $OutDir 'k6-mixed-summary.json'
 if (Test-Path $MixedJson) {
   $MixedLine = node -e "const m=require(process.argv[1]).metrics;console.log('- k6 mixed (80% read / 20% write): list p(95) '+m['http_req_duration{name:list}']['p(95)'].toFixed(2)+' ms, create p(95) '+m['http_req_duration{name:create}']['p(95)'].toFixed(2)+' ms, checks passed '+m.checks.passes)" $MixedJson
+  if ($LASTEXITCODE -eq 0 -and $MixedLine) { $Lines += $MixedLine } else { $Failures += 'k6 mixed summary' }
 }
 
 $LhJson = Join-Path $OutDir 'lighthouse-dashboard.report.json'
