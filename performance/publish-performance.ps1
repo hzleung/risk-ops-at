@@ -13,11 +13,11 @@ Set-Location $Root
 # Latest artifacts folder that has a complete set
 $ArtifactsRoot = Join-Path $Root 'performance\artifacts'
 $Latest = Get-ChildItem $ArtifactsRoot -Directory |
-Sort-Object Name -Descending |
-Where-Object {
-        (Test-Path (Join-Path $_.FullName 'summary.md')) -and
-        (Test-Path (Join-Path $_.FullName 'lighthouse-dashboard.report.html')) -and
-        (Test-Path (Join-Path $_.FullName 'k6-load-summary.json'))
+  Sort-Object Name -Descending |
+  Where-Object {
+  (Test-Path (Join-Path $_.FullName 'summary.md')) -and
+  (Test-Path (Join-Path $_.FullName 'lighthouse-dashboard.report.html')) -and
+  (Test-Path (Join-Path $_.FullName 'k6-load-summary.json'))
 } | Select-Object -First 1
 if (-not $Latest) {
   throw 'No complete performance artifacts found. Run .\performance\run-perf.ps1 (full, without -SkipLoad) first.'
@@ -70,6 +70,10 @@ try {
     Copy-Item (Join-Path $SourceDir 'k6-smoke-summary.json') $TargetDir
     Copy-Item (Join-Path $SourceDir 'summary.md') $TargetDir
 
+    $ProdReport = Join-Path $Root 'performance\artifacts\lighthouse-prod-dashboard.report.html'
+    if (Test-Path $ProdReport) {
+      Copy-Item $ProdReport (Join-Path $TargetDir 'lighthouse-prod.html')
+    }
     $SummaryRaw = Get-Content (Join-Path $SourceDir 'summary.md') -Raw
     $Reqs = '-'; $P95 = '-'; $Err = '-'; $Score = '-'; $Lcp = '-'; $Cls = '-'; $Tbt = '-'
     if ($SummaryRaw -match '([\d,]+)\s+requests') { $Reqs = $Matches[1] }
@@ -119,7 +123,8 @@ h1{margin:10px 0 8px;font-size:34px;line-height:1.15}
 <div class="meta">CLS $Cls &middot; TBT ${Tbt}ms (budget 800ms) &middot; stepped load to 20 VUs &middot; all thresholds and budgets passed</div>
 <div class="meta">Production build on Render (median of 3): dashboard score 90, LCP 2.21s, TBT 196ms; cases score 86, LCP 1.73s, TBT 202ms; CLS 0 on both</div>
 <div class="actions">
-<a class="btn" href="lighthouse.html">Open Lighthouse report</a>
+<a class="btn" href="lighthouse.html">Lighthouse report (local dev)</a>
+<a class="btn ghost" href="lighthouse-prod.html">Lighthouse report (production)</a>
 <a class="btn ghost" href="k6-load-summary.json">k6 load summary (JSON)</a>
 <a class="btn ghost" href="summary.md">Run summary</a>
 </div>
