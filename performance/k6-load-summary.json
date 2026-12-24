@@ -1,5 +1,125 @@
 {
+    "metrics": {
+        "data_received": {
+            "count": 6120905,
+            "rate": 20395.651361852673
+        },
+        "http_req_connecting": {
+            "min": 0,
+            "med": 0,
+            "max": 1.1529,
+            "p(90)": 0,
+            "p(95)": 0,
+            "avg": 0.0018828731045490823
+        },
+        "http_req_waiting": {
+            "min": 0,
+            "med": 0.5097,
+            "max": 9.7639,
+            "p(90)": 0.6290600000000001,
+            "p(95)": 0.73378,
+            "avg": 0.4389497525937776
+        },
+        "http_req_blocked": {
+            "avg": 0.006144373503591382,
+            "min": 0,
+            "med": 0,
+            "max": 21.2939,
+            "p(90)": 0,
+            "p(95)": 0
+        },
+        "checks": {
+            "passes": 12530,
+            "fails": 0,
+            "thresholds": {
+                "rate>0.99": false
+            },
+            "value": 1
+        },
+        "data_sent": {
+            "rate": 1649.1877764445867,
+            "count": 494935
+        },
+        "http_req_sending": {
+            "med": 0,
+            "max": 0.8775,
+            "p(90)": 0,
+            "p(95)": 0,
+            "avg": 0.004058611332801276,
+            "min": 0
+        },
+        "vus": {
+            "value": 1,
+            "min": 1,
+            "max": 20
+        },
+        "iterations": {
+            "count": 6265,
+            "rate": 20.875794638539073
+        },
+        "http_req_duration": {
+            "med": 0.5389,
+            "max": 10.7655,
+            "p(90)": 0.7115,
+            "p(95)": 0.8134399999999998,
+            "avg": 0.5209930566640089,
+            "min": 0,
+            "thresholds": {
+                "p(95)<100": false
+            }
+        },
+        "http_reqs": {
+            "rate": 20.875794638539073,
+            "count": 6265
+        },
+        "http_req_duration{expected_response:true}": {
+            "avg": 0.5209930566640089,
+            "min": 0,
+            "med": 0.5389,
+            "max": 10.7655,
+            "p(90)": 0.7115,
+            "p(95)": 0.8134399999999998
+        },
+        "http_req_tls_handshaking": {
+            "p(90)": 0,
+            "p(95)": 0,
+            "avg": 0,
+            "min": 0,
+            "med": 0,
+            "max": 0
+        },
+        "http_req_receiving": {
+            "p(90)": 0.5064,
+            "p(95)": 0.5098,
+            "avg": 0.0779846927374301,
+            "min": 0,
+            "med": 0,
+            "max": 1.0147
+        },
+        "iteration_duration": {
+            "p(90)": 501.34211999999997,
+            "p(95)": 501.5323,
+            "avg": 500.9759854269741,
+            "min": 500.0003,
+            "med": 500.939,
+            "max": 527.4061
+        },
+        "vus_max": {
+            "value": 20,
+            "min": 20,
+            "max": 20
+        },
+        "http_req_failed": {
+            "passes": 0,
+            "fails": 6265,
+            "thresholds": {
+                "rate<0.01": false
+            },
+            "value": 0
+        }
+    },
     "root_group": {
+        "name": "",
         "path": "",
         "id": "d41d8cd98f00b204e9800998ecf8427e",
         "groups": {},
@@ -8,136 +128,16 @@
                 "name": "status is 200",
                 "path": "::status is 200",
                 "id": "6210a8cd14cd70477eba5c5e4cb3fb5f",
-                "passes": 6263,
+                "passes": 6265,
                 "fails": 0
             },
             "body not empty": {
+                "id": "85076432bd9ecbfcd3fc3c4f2d4bdfe0",
+                "passes": 6265,
                 "fails": 0,
                 "name": "body not empty",
-                "path": "::body not empty",
-                "id": "85076432bd9ecbfcd3fc3c4f2d4bdfe0",
-                "passes": 6263
+                "path": "::body not empty"
             }
-        },
-        "name": ""
-    },
-    "metrics": {
-        "http_req_sending": {
-            "avg": 0.00635085422321571,
-            "min": 0,
-            "med": 0,
-            "max": 1.7953,
-            "p(90)": 0,
-            "p(95)": 0
-        },
-        "http_req_blocked": {
-            "avg": 0.009948570972377457,
-            "min": 0,
-            "med": 0,
-            "max": 39.933,
-            "p(90)": 0,
-            "p(95)": 0
-        },
-        "data_received": {
-            "count": 6118951,
-            "rate": 20371.809902003544
-        },
-        "http_req_failed": {
-            "passes": 0,
-            "fails": 6263,
-            "thresholds": {
-                "rate<0.01": false
-            },
-            "value": 0
-        },
-        "http_req_waiting": {
-            "avg": 0.5524363404119419,
-            "min": 0,
-            "med": 0.5324,
-            "max": 26.3395,
-            "p(90)": 0.7157400000000002,
-            "p(95)": 1.1049
-        },
-        "http_req_receiving": {
-            "p(90)": 0.505,
-            "p(95)": 0.5098,
-            "avg": 0.07445693756985473,
-            "min": 0,
-            "med": 0,
-            "max": 9.4813
-        },
-        "vus": {
-            "max": 20,
-            "value": 1,
-            "min": 1
-        },
-        "http_req_duration": {
-            "avg": 0.6332441322050137,
-            "min": 0,
-            "med": 0.5756,
-            "max": 26.8498,
-            "p(90)": 0.9539800000000007,
-            "p(95)": 1.169,
-            "thresholds": {
-                "p(95)<100": false
-            }
-        },
-        "http_req_tls_handshaking": {
-            "avg": 0,
-            "min": 0,
-            "med": 0,
-            "max": 0,
-            "p(90)": 0,
-            "p(95)": 0
-        },
-        "iterations": {
-            "count": 6263,
-            "rate": 20.85139191607323
-        },
-        "vus_max": {
-            "value": 20,
-            "min": 20,
-            "max": 20
-        },
-        "checks": {
-            "passes": 12526,
-            "fails": 0,
-            "thresholds": {
-                "rate>0.99": false
-            },
-            "value": 1
-        },
-        "http_reqs": {
-            "count": 6263,
-            "rate": 20.85139191607323
-        },
-        "data_sent": {
-            "rate": 1647.259961369785,
-            "count": 494777
-        },
-        "iteration_duration": {
-            "p(90)": 501.61008,
-            "p(95)": 502.12379,
-            "avg": 501.3576358614084,
-            "min": 500.004,
-            "med": 501.004,
-            "max": 619.4421
-        },
-        "http_req_duration{expected_response:true}": {
-            "p(90)": 0.9539800000000007,
-            "p(95)": 1.169,
-            "avg": 0.6332441322050137,
-            "min": 0,
-            "med": 0.5756,
-            "max": 26.8498
-        },
-        "http_req_connecting": {
-            "avg": 0.00239825961999042,
-            "min": 0,
-            "med": 0,
-            "max": 1.9246,
-            "p(90)": 0,
-            "p(95)": 0
         }
     }
 }
