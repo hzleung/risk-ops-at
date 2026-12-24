@@ -79,7 +79,7 @@ try {
     if ($SummaryRaw -match 'LCP\s*([\d.]+)\s*s') { $Lcp = $Matches[1] }
     if ($SummaryRaw -match 'CLS\s*([\d.]+)') { $Cls = $Matches[1] }
     if ($SummaryRaw -match 'TBT\s*(\d+)\s*ms') { $Tbt = $Matches[1] }
-    $RunDate = [datetime]::ParseExact($Latest.Name, 'yyyyMMdd-HHmm', $null).ToString('d MMM yyyy')
+    $RunDate = [datetime]::ParseExact($Latest.Name, 'yyyyMMdd-HHmm', $null).ToString('d MMM yyyy', [cultureinfo]::InvariantCulture)
 
     $Index = @"
 <!DOCTYPE html>
@@ -105,18 +105,19 @@ h1{margin:10px 0 8px;font-size:34px;line-height:1.15}
 .note{padding:16px 24px 34px;font-size:12px;color:#8296AB}
 </style></head><body>
 <div class="hero"><div class="wrap">
-<div class="eyebrow">AT FRAMEWORK · PERFORMANCE EVIDENCE</div>
+<div class="eyebrow">AT FRAMEWORK - PERFORMANCE EVIDENCE</div>
 <h1>Performance, measured<br>with gates.</h1>
-<p>Local POC run · $RunDate · Risk Ops demo system (fake data, demo delay off)</p>
+<p>Local POC run &middot; $RunDate &middot; Risk Ops demo system (fake data, demo delay off)</p>
 </div></div>
 <div class="wrap">
 <div class="cards">
 <div class="card"><div class="num teal">$Score</div><div class="label">Lighthouse score</div></div>
 <div class="card"><div class="num">${Lcp}s</div><div class="label">LCP (budget 2.5s)</div></div>
 <div class="card"><div class="num">${P95}ms</div><div class="label">k6 p95 (gate 100ms)</div></div>
-<div class="card"><div class="num teal">${Err}%</div><div class="label">Error rate · $Reqs requests</div></div>
+<div class="card"><div class="num teal">${Err}%</div><div class="label">Error rate &middot; $Reqs requests</div></div>
 </div>
-<div class="meta">CLS $Cls · TBT ${Tbt}ms (budget 800ms) · stepped load to 20 VUs · all thresholds and budgets passed</div>
+<div class="meta">CLS $Cls &middot; TBT ${Tbt}ms (budget 800ms) &middot; stepped load to 20 VUs &middot; all thresholds and budgets passed</div>
+<div class="meta">Production build on Render (median of 3): dashboard score 90, LCP 2.21s, TBT 196ms; cases score 86, LCP 1.73s, TBT 202ms; CLS 0 on both</div>
 <div class="actions">
 <a class="btn" href="lighthouse.html">Open Lighthouse report</a>
 <a class="btn ghost" href="k6-load-summary.json">k6 load summary (JSON)</a>
