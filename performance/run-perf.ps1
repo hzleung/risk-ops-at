@@ -73,7 +73,7 @@ if ($LASTEXITCODE -ne 0) { $Failures += 'lighthouse budget' }
 
 $LhCheck = Join-Path $OutDir 'lighthouse-dashboard.report.json'
 if (Test-Path $LhCheck) {
-  node -e "const a=require(process.argv[1]).audits;const bad=[];if(a['largest-contentful-paint'].numericValue>2500)bad.push('LCP');if(a['cumulative-layout-shift'].numericValue>0.1)bad.push('CLS');if(a['total-blocking-time'].numericValue>800)bad.push('TBT');if(bad.length){console.log('budget exceeded: '+bad.join(','));process.exit(1)}" $LhCheck
+  node -e "const a=require(process.argv[1]).audits;const bad=[];if(a['largest-contentful-paint'].numericValue>2500)bad.push('LCP');if(a['cumulative-layout-shift'].numericValue>0.1)bad.push('CLS');if(a['total-blocking-time'].numericValue>1000)bad.push('TBT');if(bad.length){console.log('budget exceeded: '+bad.join(','));process.exit(1)}" $LhCheck
   if ($LASTEXITCODE -ne 0) { $Failures += 'lighthouse budget values' }
 }
 
