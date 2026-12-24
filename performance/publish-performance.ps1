@@ -127,7 +127,7 @@ h1{margin:10px 0 8px;font-size:34px;line-height:1.15}
 </div>
 <div class="meta">CLS $Cls &middot; TBT ${Tbt}ms (budget 800ms) &middot; stepped load to 20 VUs &middot; all thresholds and budgets passed</div>
 <div class="meta">Production build on Render (median of 3): dashboard score 90, LCP 2.21s, TBT 196ms; cases score 86, LCP 1.73s, TBT 202ms; CLS 0 on both</div>
-<div class="meta">Mixed read/write load (16 read + 4 write VUs): list p95 2.06ms, create p95 2.13ms, 3599 checks passed, error rate 0%</div>
+<div class="meta">Mixed read/write load (16 read + 4 write VUs): list p95 1.78ms, create p95 1.20ms, 3600 checks passed, error rate 0%</div>
 <div class="actions">
 <a class="btn" href="lighthouse.html">Lighthouse report (local dev)</a>
 <a class="btn ghost" href="lighthouse-prod.html">Lighthouse report (production)</a>
