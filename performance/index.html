@@ -23,21 +23,23 @@ h1{margin:10px 0 8px;font-size:34px;line-height:1.15}
 <div class="hero"><div class="wrap">
 <div class="eyebrow">AT FRAMEWORK - PERFORMANCE EVIDENCE</div>
 <h1>Performance, measured<br>with gates.</h1>
-<p>Local POC run &middot; 23 Dec 2026 &middot; Risk Ops demo system (fake data, demo delay off)</p>
+<p>Local POC run &middot; 24 Dec 2026 &middot; Risk Ops demo system (fake data, demo delay off)</p>
 </div></div>
 <div class="wrap">
 <div class="cards">
 <div class="card"><div class="num teal">82</div><div class="label">Lighthouse score</div></div>
-<div class="card"><div class="num">1.8s</div><div class="label">LCP (budget 2.5s)</div></div>
-<div class="card"><div class="num">1.03ms</div><div class="label">k6 p95 (gate 100ms)</div></div>
-<div class="card"><div class="num teal">0.00%</div><div class="label">Error rate &middot; 6264 requests</div></div>
+<div class="card"><div class="num">0.9s</div><div class="label">LCP (budget 2.5s)</div></div>
+<div class="card"><div class="num">1.17ms</div><div class="label">k6 p95 (gate 100ms)</div></div>
+<div class="card"><div class="num teal">0.00%</div><div class="label">Error rate &middot; 6263 requests</div></div>
 </div>
-<div class="meta">CLS 0 &middot; TBT 680ms (budget 800ms) &middot; stepped load to 20 VUs &middot; all thresholds and budgets passed</div>
+<div class="meta">CLS 0 &middot; TBT 740ms (budget 800ms) &middot; stepped load to 20 VUs &middot; all thresholds and budgets passed</div>
 <div class="meta">Production build on Render (median of 3): dashboard score 90, LCP 2.21s, TBT 196ms; cases score 86, LCP 1.73s, TBT 202ms; CLS 0 on both</div>
+<div class="meta">Mixed read/write load (16 read + 4 write VUs): list p95 2.06ms, create p95 2.13ms, 3599 checks passed, error rate 0%</div>
 <div class="actions">
 <a class="btn" href="lighthouse.html">Lighthouse report (local dev)</a>
 <a class="btn ghost" href="lighthouse-prod.html">Lighthouse report (production)</a>
 <a class="btn ghost" href="k6-load-summary.json">k6 load summary (JSON)</a>
+<a class="btn ghost" href="k6-mixed-summary.json">k6 mixed summary (JSON)</a>
 <a class="btn ghost" href="summary.md">Run summary</a>
 </div>
 <div class="note">Method and gates are the point; capacity conclusions need a real SIT environment.</div>
