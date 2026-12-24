@@ -243,8 +243,8 @@
       <h2>p95 latency vs gate</h2>{{ROWS}}
     </div>
     <div class="actions">
-      <a class="btn ghost" href="k6-load-dashboard.html">Load dashboard (time series)</a>
-      <a class="btn ghost" href="k6-mixed-dashboard.html">Mixed dashboard (time series)</a>
+      <a class="btn ghost" href="k6-load-dashboard.html">Stepped-load report (read-only, up to 20 VUs)</a>
+      <a class="btn ghost" href="k6-mixed-dashboard.html">Mixed read/write report (16 read + 4 write VUs)</a>
     </div>
     <div class="raw">Raw data: <a href="k6-load-summary.json">load JSON</a> &middot; <a
         href="k6-mixed-summary.json">mixed
@@ -280,9 +280,16 @@
           <dd>Assertions verified on individual responses, such as status codes for list and create operations.</dd>
         </div>
         <div>
-          <dt>Time-series dashboard</dt>
-          <dd>Full timeline of latency, throughput, virtual users and errors across the run, showing whether the system
-            remained stable as load increased.</dd>
+          <dt>Stepped-load report</dt>
+          <dd>Timeline of a read-only test where concurrent users increase in stages from 5 to 20. It shows whether
+            response
+            time stays stable as pressure grows.</dd>
+        </div>
+        <div>
+          <dt>Mixed read/write report</dt>
+          <dd>Timeline of a test where 16 users read and 4 users create cases at the same time, reflecting a realistic
+            80/20
+            read/write workload.</dd>
         </div>
       </dl>
     </div>
