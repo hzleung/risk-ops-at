@@ -8,8 +8,9 @@ This POC has two independent performance tracks for the Risk Ops demo platform:
 From the repository root, run both tracks with `./performance/run-perf.ps1`. Use `-SkipLoad` to
 skip the longer k6 load scenarios. Outputs are written under
 `performance\artifacts\<timestamp>\`; K6 results include summary JSON and HTML
-dashboards, while Lighthouse produces HTML and JSON reports. These reports are
-separate from the functional AT Allure report.
+dashboards, while Lighthouse produces HTML and JSON reports. `at.ps1 report pt`
+also generates a local `index.html` and `performance-summary.json` from those
+raw results. These reports are separate from the functional AT Allure report.
 
 ## Captured POC snapshot
 

@@ -23,6 +23,10 @@ function Invoke-AtTests {
   try {
     & .\mvnw.cmd -B -ntp -pl test-suites -am clean verify "-Dtest.env=$Env" "-Dcucumber.filter.tags=$Tags"
     if ($LASTEXITCODE -ne 0) { throw "AT run failed with exit code $LASTEXITCODE" }
+    $AllureResults = Join-Path $Root 'functional\test-suites\target\allure-results'
+    $Commit = (& git -C $Root rev-parse --short HEAD).Trim()
+    @("Test environment=$Env", "Test source commit=$Commit", 'Runner=Java 21 / Maven') |
+      Set-Content (Join-Path $AllureResults 'environment.properties') -Encoding ASCII
   }
   finally { Pop-Location }
 }
@@ -65,8 +69,14 @@ function New-PerformanceReport {
     & node $Generator $Run.FullName $K6Report
     if ($LASTEXITCODE -ne 0) { throw "K6 report generation failed with exit code $LASTEXITCODE" }
   }
+  $IndexGenerator = Join-Path $Root 'performance\generate-performance-index.mjs'
+  $HostedJson = Join-Path $ArtifactsRoot 'lighthouse-prod-dashboard.report.json'
+  $HostedHtml = Join-Path $ArtifactsRoot 'lighthouse-prod-dashboard.report.html'
+  & node $IndexGenerator $Run.FullName $HostedJson $HostedHtml
+  if ($LASTEXITCODE -ne 0) { throw "Performance index generation failed with exit code $LASTEXITCODE" }
   Write-Host "PT run folder: $($Run.FullName)"
-  Write-Host 'Available: K6 summary/dashboard and Lighthouse HTML/JSON reports.'
+  Write-Host 'Available: performance index, K6 summary/dashboard, Lighthouse HTML/JSON, and performance-summary.json.'
+  Write-Host "PT index: $(Join-Path $Run.FullName 'index.html')"
   if (Test-Path (Join-Path $Run.FullName 'k6.html')) {
     Write-Host "K6 summary report: $(Join-Path $Run.FullName 'k6.html')"
   }
@@ -81,7 +91,7 @@ function Test-AtReportReady {
 
 function Test-PerformancePublishReady {
   $Run = Get-LatestPerformanceRun
-  foreach ($Name in 'summary.md', 'lighthouse-dashboard.report.html', 'k6-load-summary.json') {
+  foreach ($Name in 'summary.md', 'lighthouse-dashboard.report.html', 'lighthouse-dashboard.report.json', 'k6-load-summary.json') {
     if (-not (Test-Path (Join-Path $Run.FullName $Name))) {
       throw "PT publish requires a complete K6 and Lighthouse run. Missing $Name in $($Run.Name)."
     }

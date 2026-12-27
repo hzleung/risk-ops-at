@@ -19,6 +19,7 @@ $Latest = Get-ChildItem $ArtifactsRoot -Directory |
   Where-Object {
   (Test-Path (Join-Path $_.FullName 'summary.md')) -and
   (Test-Path (Join-Path $_.FullName 'lighthouse-dashboard.report.html')) -and
+  (Test-Path (Join-Path $_.FullName 'lighthouse-dashboard.report.json')) -and
   (Test-Path (Join-Path $_.FullName 'k6-load-summary.json'))
 } | Select-Object -First 1
 if (-not $Latest) {
@@ -32,6 +33,14 @@ $SummaryCheck = Get-Content (Join-Path $SourceDir 'summary.md') -Raw
 if ($SummaryCheck -match 'FAILED:') {
   throw 'Latest run FAILED its gates. Fix and rerun run-perf.ps1 instead of publishing a failed run.'
 }
+
+node (Join-Path $Root 'performance\k6\generate-report.mjs') $SourceDir (Join-Path $SourceDir 'k6.html')
+if ($LASTEXITCODE -ne 0) { throw 'k6 report generation failed' }
+node (Join-Path $Root 'performance\generate-performance-index.mjs') `
+  $SourceDir `
+  (Join-Path $Root 'performance\artifacts\lighthouse-prod-dashboard.report.json') `
+  (Join-Path $Root 'performance\artifacts\lighthouse-prod-dashboard.report.html')
+if ($LASTEXITCODE -ne 0) { throw 'Performance index generation failed' }
 
 if (-not $Yes) {
   $Answer = Read-Host 'Type y to publish to /performance/'
@@ -74,49 +83,7 @@ try {
     }
     New-Item -ItemType Directory -Path $TargetDir -Force | Out-Null
 
-    Copy-Item (Join-Path $SourceDir 'lighthouse-dashboard.report.html') (Join-Path $TargetDir 'lighthouse.html')
-    Copy-Item (Join-Path $SourceDir 'k6-load-summary.json') $TargetDir
-    Copy-Item (Join-Path $SourceDir 'k6-smoke-summary.json') $TargetDir
-    Copy-Item (Join-Path $SourceDir 'summary.md') $TargetDir
-
-    $MixedSummary = Join-Path $SourceDir 'k6-mixed-summary.json'
-    if (Test-Path $MixedSummary) {
-      Copy-Item $MixedSummary $TargetDir
-    }
-
-    foreach ($Dash in 'k6-load-dashboard.html', 'k6-mixed-dashboard.html') {
-      $DashPath = Join-Path $SourceDir $Dash
-      if (Test-Path $DashPath) {
-        Copy-Item $DashPath $TargetDir
-      }
-    }
-
-    $ProdReport = Join-Path $Root 'performance\artifacts\lighthouse-prod-dashboard.report.html'
-    if (Test-Path $ProdReport) {
-      Copy-Item $ProdReport (Join-Path $TargetDir 'lighthouse-prod.html')
-    }
-
-    node (Join-Path $Root 'performance\k6\generate-report.mjs') $SourceDir (Join-Path $TargetDir 'k6.html')
-    if ($LASTEXITCODE -ne 0) { throw 'k6 report generation failed' }
-
-    $SummaryRaw = Get-Content (Join-Path $SourceDir 'summary.md') -Raw
-    $Reqs = '-'; $P95 = '-'; $Err = '-'; $Score = '-'; $Lcp = '-'; $Cls = '-'; $Tbt = '-'
-    $MixedList = '-'; $MixedCreate = '-'; $MixedChecks = '-'
-    if ($SummaryRaw -match '([\d,]+)\s+requests') { $Reqs = $Matches[1] }
-    if ($SummaryRaw -match 'k6 load:.*p\(95\)\s*([\d.]+)\s*ms') { $P95 = $Matches[1] }
-    if ($SummaryRaw -match 'error rate\s*([\d.]+)%') { $Err = $Matches[1] }
-    if ($SummaryRaw -match 'score\s*(\d+)') { $Score = $Matches[1] }
-    if ($SummaryRaw -match 'LCP\s*([\d.]+)\s*s') { $Lcp = $Matches[1] }
-    if ($SummaryRaw -match 'CLS\s*([\d.]+)') { $Cls = $Matches[1] }
-    if ($SummaryRaw -match 'TBT\s*([\d,]+)\s*ms') { $Tbt = $Matches[1] }
-    if ($SummaryRaw -match 'list p\(95\)\s*([\d.]+)\s*ms') { $MixedList = $Matches[1] }
-    if ($SummaryRaw -match 'create p\(95\)\s*([\d.]+)\s*ms') { $MixedCreate = $Matches[1] }
-    if ($SummaryRaw -match 'checks passed\s*([\d,]+)') { $MixedChecks = $Matches[1] }
-    $RunDate = [datetime]::ParseExact($Latest.Name, 'yyyyMMdd-HHmm', $null).ToString('d MMM yyyy', [cultureinfo]::InvariantCulture)
-
-    $Index = Get-Content (Join-Path $Root 'performance\performance-index.template.html') -Raw
-    $Index = $Index.Replace('{{RUN_DATE}}', $RunDate).Replace('{{SCORE}}', $Score).Replace('{{LCP}}', $Lcp).Replace('{{P95}}', $P95).Replace('{{ERR}}', $Err).Replace('{{REQS}}', $Reqs).Replace('{{CLS}}', $Cls).Replace('{{TBT}}', $Tbt).Replace('{{MIXED_LIST}}', $MixedList).Replace('{{MIXED_CREATE}}', $MixedCreate).Replace('{{MIXED_CHECKS}}', $MixedChecks)
-    Set-Content (Join-Path $TargetDir 'index.html') $Index -Encoding UTF8
+    Copy-Item (Join-Path $SourceDir '*') $TargetDir -Recurse -Force
 
     Invoke-Git add -A
     $Stamp = Get-Date -Format 'yyyy-MM-dd HH:mm'

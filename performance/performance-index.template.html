@@ -166,14 +166,14 @@
     <div class="wrap">
       <div class="eyebrow">AT FRAMEWORK - PERFORMANCE EVIDENCE</div>
       <h1>Performance, measured<br>with gates.</h1>
-      <p>Local POC run &middot; {{RUN_DATE}} &middot; Risk Ops demo system (fake data, demo delay off)</p>
+      <p>Run {{RUN_ID}} &middot; {{RUN_DATE}} &middot; {{ENVIRONMENT}}</p>
     </div>
   </div>
   <div class="wrap">
     <div class="cards">
       <div class="card">
-        <div class="num teal">{{SCORE}}</div>
-        <div class="label">Lighthouse score</div>
+        <div class="num teal">{{LOCAL_SCORE}}</div>
+        <div class="label">Local Lighthouse score</div>
       </div>
       <div class="card">
         <div class="num">{{LCP}}s</div>
@@ -188,15 +188,13 @@
         <div class="label">Error rate &middot; {{REQS}} requests</div>
       </div>
     </div>
-    <div class="meta">CLS {{CLS}} &middot; TBT {{TBT}}ms (budget 1000ms) &middot; stepped load to 20 VUs &middot; all
-      thresholds and budgets passed</div>
-    <div class="meta">Production build on Render (median of 3): dashboard score 90, LCP 2.21s, TBT 196ms; cases score
-      86, LCP 1.73s, TBT 202ms; CLS 0 on both</div>
-    <div class="meta">Mixed read/write load (16 read + 4 write VUs): list p95 {{MIXED_LIST}}ms, create p95
-      {{MIXED_CREATE}}ms, {{MIXED_CHECKS}} checks passed, error rate 0%</div>
+    <div class="meta">Local Lighthouse: LCP {{LCP}}s &middot; CLS {{CLS}} &middot; TBT {{TBT}}ms (report fetched {{LOCAL_FETCHED_AT}})</div>
+    <div class="meta">K6 load: up to {{VUS}} VUs &middot; p95 gate 100ms &middot; error rate {{ERR}}% across {{REQS}} requests &middot; gates {{GATE_STATUS}}</div>
+    <div class="meta">K6 mixed workload: list p95 {{MIXED_LIST}}ms, create p95 {{MIXED_CREATE}}ms, {{MIXED_CHECKS}} checks passed, error rate {{MIXED_ERR}}%</div>
+    <div class="meta">Hosted Lighthouse snapshot: score {{HOSTED_SCORE}} &middot; LCP {{HOSTED_LCP}}s &middot; CLS {{HOSTED_CLS}} &middot; TBT {{HOSTED_TBT}}ms (fetched {{HOSTED_FETCHED_AT}})</div>
     <div class="actions">
-      <a class="btn ghost" href="lighthouse.html">Lighthouse report (local dev)</a>
-      <a class="btn ghost" href="lighthouse-prod.html">Lighthouse report (production)</a>
+      <a class="btn ghost" href="lighthouse.html">Lighthouse report (local run)</a>
+      <a class="btn ghost" href="{{HOSTED_REPORT_LINK}}">Lighthouse report (hosted snapshot)</a>
       <a class="btn ghost" href="k6.html">k6 results</a>
       <a class="btn ghost" href="summary.md">Run summary</a>
     </div>
@@ -248,7 +246,7 @@
         </div>
       </dl>
     </div>
-    <div class="note">Method and gates are the point; capacity conclusions need a real SIT environment.</div>
+    <div class="note">Local K6, local Lighthouse, and the hosted Lighthouse snapshot have separate provenance. These demo results show method and gates; capacity conclusions need a real SIT environment.</div>
   </div>
 </body>
 
