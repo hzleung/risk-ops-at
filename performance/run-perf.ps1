@@ -14,6 +14,7 @@ $Failures = @()
 function Test-Endpoint {
   param([string]$Url, [string]$Name)
   try {
+    $null = Invoke-WebRequest -Uri $Url -UseBasicParsing -TimeoutSec 5
     $sw = [System.Diagnostics.Stopwatch]::StartNew()
     $null = Invoke-WebRequest -Uri $Url -UseBasicParsing -TimeoutSec 5
     $sw.Stop()
