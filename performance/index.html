@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -166,37 +166,35 @@
     <div class="wrap">
       <div class="eyebrow">AT FRAMEWORK - PERFORMANCE EVIDENCE</div>
       <h1>Performance, measured<br>with gates.</h1>
-      <p>Local POC run &middot; 24 Dec 2026 &middot; Risk Ops demo system (fake data, demo delay off)</p>
+      <p>Run 20261227-2254 &middot; 27 Dec 2026 &middot; local Risk Ops (API_DELAY_MS=0)</p>
     </div>
   </div>
   <div class="wrap">
     <div class="cards">
       <div class="card">
-        <div class="num teal">82</div>
-        <div class="label">Lighthouse score</div>
+        <div class="num teal">84</div>
+        <div class="label">Local Lighthouse score</div>
       </div>
       <div class="card">
-        <div class="num">1.9s</div>
+        <div class="num">1.77s</div>
         <div class="label">LCP (budget 2.5s)</div>
       </div>
       <div class="card">
-        <div class="num">0.90ms</div>
+        <div class="num">1.41ms</div>
         <div class="label">k6 p95 (gate 100ms)</div>
       </div>
       <div class="card">
         <div class="num teal">0.00%</div>
-        <div class="label">Error rate &middot; 6265 requests</div>
+        <div class="label">Error rate &middot; 6260 requests</div>
       </div>
     </div>
-    <div class="meta">CLS 0 &middot; TBT 670ms (budget 1000ms) &middot; stepped load to 20 VUs &middot; all
-      thresholds and budgets passed</div>
-    <div class="meta">Production build on Render (median of 3): dashboard score 90, LCP 2.21s, TBT 196ms; cases score
-      86, LCP 1.73s, TBT 202ms; CLS 0 on both</div>
-    <div class="meta">Mixed read/write load (16 read + 4 write VUs): list p95 1.61ms, create p95
-      1.19ms, 3600 checks passed, error rate 0%</div>
+    <div class="meta">Local Lighthouse: LCP 1.77s &middot; CLS 0.000 &middot; TBT 592ms (report fetched 2026-12-27 15:02:01 UTC)</div>
+    <div class="meta">K6 load: up to 20 VUs &middot; p95 gate 100ms &middot; error rate 0.00% across 6260 requests &middot; gates passed</div>
+    <div class="meta">K6 mixed workload: list p95 2.12ms, create p95 1.86ms, 3599 checks passed, error rate 0.00%</div>
+    <div class="meta">Hosted Lighthouse snapshot: score 89 &middot; LCP 1.41s &middot; CLS 0.000 &middot; TBT 225ms (fetched 2026-12-24 03:56:58 UTC)</div>
     <div class="actions">
-      <a class="btn ghost" href="lighthouse.html">Lighthouse report (local dev)</a>
-      <a class="btn ghost" href="lighthouse-prod.html">Lighthouse report (production)</a>
+      <a class="btn ghost" href="lighthouse.html">Lighthouse report (local run)</a>
+      <a class="btn ghost" href="lighthouse-hosted.html">Lighthouse report (hosted snapshot)</a>
       <a class="btn ghost" href="k6.html">k6 results</a>
       <a class="btn ghost" href="summary.md">Run summary</a>
     </div>
@@ -248,7 +246,7 @@
         </div>
       </dl>
     </div>
-    <div class="note">Method and gates are the point; capacity conclusions need a real SIT environment.</div>
+    <div class="note">Local K6, local Lighthouse, and the hosted Lighthouse snapshot have separate provenance. These demo results show method and gates; capacity conclusions need a real SIT environment.</div>
   </div>
 </body>
 

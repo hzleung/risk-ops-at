@@ -1,0 +1,36 @@
+{
+  "runId": "20261227-2254",
+  "environment": "local Risk Ops (API_DELAY_MS=0)",
+  "runDate": "27 Dec 2026",
+  "gateStatus": "passed",
+  "local": {
+    "k6Load": {
+      "requests": 6260,
+      "p95Ms": 1.4054399999999994,
+      "errorRate": 0,
+      "maxVus": 20
+    },
+    "k6Mixed": {
+      "listP95Ms": 2.12002,
+      "createP95Ms": 1.8556549999999996,
+      "errorRate": 0,
+      "checksPassed": 3599
+    },
+    "lighthouse": {
+      "url": "http://localhost:4200/dashboard",
+      "fetchedAt": "2026-12-27T15:02:01.176Z",
+      "score": 84,
+      "lcpMs": 1766,
+      "cls": 0,
+      "tbtMs": 592
+    }
+  },
+  "hostedLighthouse": {
+    "url": "https://risk-ops-platform.onrender.com/dashboard",
+    "fetchedAt": "2026-12-24T03:56:58.322Z",
+    "score": 89,
+    "lcpMs": 1413,
+    "cls": 0,
+    "tbtMs": 225
+  }
+}
