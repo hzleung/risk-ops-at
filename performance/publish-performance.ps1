@@ -6,6 +6,8 @@
 #   .\performance\publish-performance.ps1
 # NOTE: keep this file ASCII-only (Windows PowerShell 5.1 encoding).
 
+param([switch]$Yes)
+
 $ErrorActionPreference = 'Stop'
 $Root = Split-Path $PSScriptRoot -Parent
 Set-Location $Root
@@ -31,10 +33,12 @@ if ($SummaryCheck -match 'FAILED:') {
   throw 'Latest run FAILED its gates. Fix and rerun run-perf.ps1 instead of publishing a failed run.'
 }
 
-$Answer = Read-Host 'Type y to publish to /performance/'
-if ($Answer -ne 'y') {
-  Write-Host 'Cancelled, nothing published.'
-  return
+if (-not $Yes) {
+  $Answer = Read-Host 'Type y to publish to /performance/'
+  if ($Answer -ne 'y') {
+    Write-Host 'Cancelled, nothing published.'
+    return
+  }
 }
 
 function Invoke-Git {

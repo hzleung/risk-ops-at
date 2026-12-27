@@ -8,7 +8,10 @@
 # NOTE: keep this file ASCII-only. Windows PowerShell 5.1 misreads
 # UTF-8 without BOM and breaks on non-ASCII characters.
 
-param([string]$SubPath = '')
+param(
+    [string]$SubPath = '',
+    [switch]$Yes
+)
 
 $ErrorActionPreference = 'Stop'
 
@@ -58,11 +61,13 @@ Write-Host "  Code commit:  $MainCommit"
 Write-Host "  Target repo:  $RemoteUrl (branch $Branch)"
 Write-Host "  Target path:  $(if ($SubPath) { $SubPath } else { '(site root)' })"
 Write-Host ''
-Write-Host 'Confirm the scenario count and pass rate match what you will present.'
-$Answer = Read-Host 'Type y to publish'
-if ($Answer -ne 'y') {
-    Write-Host 'Cancelled, nothing published.'
-    return
+if (-not $Yes) {
+    Write-Host 'Confirm the scenario count and pass rate match what you will present.'
+    $Answer = Read-Host 'Type y to publish'
+    if ($Answer -ne 'y') {
+        Write-Host 'Cancelled, nothing published.'
+        return
+    }
 }
 
 $TempDir = Join-Path $env:TEMP ("risk-ops-at-pages-" + [guid]::NewGuid().ToString('N'))

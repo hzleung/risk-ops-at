@@ -15,7 +15,31 @@ E2E automation test framework for the Risk Ops Platform: Java 21 + JUnit 6 + Cuc
 - Risk Ops Platform running locally: host on port 4200, cases-remote on 4201, API on 3333
 - Docker running (only needed for the DB demo scenario, which uses Testcontainers PostgreSQL)
 
-## Run locally
+## Unified commands
+
+```powershell
+# AT smoke suite
+.\at.ps1 run -Target at -Env dev -Tags "@smoke and not @wip and not @quarantine"
+
+# PT: K6 and Lighthouse
+.\at.ps1 run -Target pt
+
+# Generate local Allure and performance reports
+.\at.ps1 report -Target all
+
+# Publish both reports after review
+.\at.ps1 publish -Target all
+```
+
+Use `-Target at` or `-Target pt` to run, generate, or publish one report set.
+Use `-SkipLoad` with `run -Target pt` to skip the longer K6 load scenarios.
+AT defaults to `dev` and the smoke tag expression; override with `-Env` and
+`-Tags`. `report` never publishes. `publish` checks that the selected report
+exists and prompts once before publishing. The AT report is written under
+`functional\test-suites\target\site\allure-maven-plugin\`; PT artifacts are
+written under `performance\artifacts\<timestamp>\`.
+
+## Run locally with Maven directly
 
 ```powershell
 cd functional
